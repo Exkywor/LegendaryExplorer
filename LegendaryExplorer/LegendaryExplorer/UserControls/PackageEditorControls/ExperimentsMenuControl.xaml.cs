@@ -55,10 +55,13 @@ namespace LegendaryExplorer.UserControls.PackageEditorControls
         }
 
         public ICommand ForceReloadPackageCommand { get; set; }
+        public ICommand AddStreamingKismetCommand { get; set; }
 
         private void LoadCommands()
         {
             ForceReloadPackageCommand = new GenericCommand(ForceReloadPackageWithoutSharing, CanForceReload);
+
+            AddStreamingKismetCommand = new GenericCommand(AddStreamingKismet_Click);
         }
 
         private void ThemeManager_ThemeChanged(object sender, EventArgs e) => ApplyMenuItemTheme();
@@ -1956,7 +1959,7 @@ namespace LegendaryExplorer.UserControls.PackageEditorControls
             PackageEditorExperimentsO.AddPrefabToLevel(GetPEWindow());
         }
 
-        private void AddStreamingKismet_Click(object sender, RoutedEventArgs e)
+        internal void AddStreamingKismet_Click()
         {
             PackageEditorExperimentsO.AddStreamingKismetExperiment(GetPEWindow());
         }
